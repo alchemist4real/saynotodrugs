@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>#SayNoToDrugs — Edukasi Bahaya Narkoba Interaktif</title>
+<meta name="description" content="Program edukasi interaktif tentang bahaya narkoba dan pencegahan penyalahgunaan NAPZA dengan pretest, materi, posttest, dan sertifikat."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css"/>
+<style>
+:root {
+  --bg: #F5FDF5;
+  --bg2: #EEF9EE;
+  --surface: #FFFFFF;
+  --surface-hover: #F8FDF8;
+  --border: #D1E7D1;
+  --border-strong: #A8D5A8;
+  --green-50: #F0FDF4;
+  --green-100: #DCFCE7;
+  --green-200: #BBF7D0;
+  --green-300: #86EFAC;
+  --green-400: #4ADE80;
+  --green-500: #22C55E;
+  --green-600: #16A34A;
+  --green-700: #15803D;
+  --green-800: #166534;
+  --green-900: #14532D;
+  --text-primary: #0F1A0F;
+  --text-secondary: #3D5A3D;
+  --text-tertiary: #7A9A7A;
+  --text-accent: #166534;
+  --red-50: #FEF2F2;
+  --red-100: #FEE2E2;
+  --red-500: #EF4444;
+  --red-600: #DC2626;
+  --red-700: #B91C1C;
+  --amber-50: #FFFBEB;
+  --amber-100: #FEF3C7;
+  --amber-600: #D97706;
+  --amber-700: #B45309;
+  --correct-bg: #F0FDF4;
+  --correct-border: #DCFCE7;
+  --correct-text: #166534;
+  --wrong-bg: #FEF2F2;
+  --wrong-border: #FEE2E2;
+  --wrong-text: #B91C1C;
+  --shadow-sm: 0 1px 2px rgba(15,26,15,.04);
+  --shadow-md: 0 4px 16px rgba(15,26,15,.06);
+  --shadow-lg: 0 8px 32px rgba(15,26,15,.08);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+  --transition: 200ms cubic-bezier(.4,0,.2,1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+body { font-family: 'Inter', -apple-system, sans-serif; background: var(--bg); color: var(--text-primary); min-height: 100vh; line-height: 1.6; }
+button { font-family: inherit; cursor: pointer; }
+input { font-family: inherit; }
+
+/* TOPBAR */
+.topbar {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(245,253,245,.85);
+  backdrop-filter: blur(16px) saturate(1.4);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  border-bottom: 1px solid var(--border);
+  padding: 0 24px; height: 56px;
+  display: flex; align-items: center; justify-content: space-between;
+  transition: box-shadow var(--transition);
+}
+.topbar.scrolled { box-shadow: var(--shadow-sm); }
+.topbar-brand {
+  font-size: 15px; font-weight: 700; color: var(--green-700);
+  letter-spacing: -.01em;
+  display: flex; align-items: center; gap: 8px;
+}
+.topbar-brand .dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--green-400), var(--green-600));
+}
+.topbar-user {
+  display: none; align-items: center; gap: 8px;
+  font-size: 13px; font-weight: 500; color: var(--text-secondary);
+  background: var(--green-50); border: 1px solid var(--green-100);
+  padding: 6px 14px 6px 10px; border-radius: var(--radius-full);
+}
+.topbar-user .avatar {
+  width: 24px; height: 24px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--green-300), var(--green-500));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 700; color: white;
+}
+
+/* PAGE */
+.page { max-width: 660px; margin: 0 auto; padding: 40px 24px 100px; display: none; animation: fadeUp .4s ease both; }
+.page.active { display: block; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+/* TYPOGRAPHY */
+.eyebrow { font-size: 11.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--green-600); margin-bottom: 12px; }
+.heading-xl { font-family: 'Playfair Display', serif; font-size: clamp(32px, 6vw, 44px); font-weight: 700; line-height: 1.15; letter-spacing: -.03em; color: var(--text-primary); }
+.heading-xl em { font-style: italic; color: var(--green-600); }
+.heading-lg { font-size: 24px; font-weight: 700; color: var(--text-primary); letter-spacing: -.02em; }
+.body-lg { font-size: 15.5px; color: var(--text-secondary); line-height: 1.7; }
+.divider { height: 1px; background: var(--border); margin: 32px 0; }
+
+/* BUTTONS */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  border: none; border-radius: var(--radius-sm);
+  font-weight: 600; font-size: 14px; padding: 12px 24px;
+  transition: all var(--transition); position: relative; overflow: hidden;
+}
+.btn::after { content: ''; position: absolute; inset: 0; background: rgba(255,255,255,0); transition: background var(--transition); }
+.btn:hover::after { background: rgba(255,255,255,.1); }
+.btn-primary { background: linear-gradient(135deg, var(--green-500), var(--green-600)); color: white; box-shadow: 0 2px 8px rgba(22,163,74,.25); }
+.btn-primary:hover { box-shadow: 0 4px 16px rgba(22,163,74,.35); transform: translateY(-1px); }
+.btn-primary:active { transform: translateY(0); }
+.btn-primary:disabled { background: var(--border); color: var(--text-tertiary); box-shadow: none; cursor: not-allowed; transform: none; }
+.btn-primary:disabled::after { display: none; }
+.btn-ghost { background: transparent; color: var(--green-700); border: 1.5px solid var(--border-strong); }
+.btn-ghost:hover { background: var(--green-50); border-color: var(--green-400); }
+.btn-full { width: 100%; }
+.btn i { font-size: 16px; }
+
+/* STEPS */
+.steps { display: flex; flex-direction: column; gap: 0; margin: 32px 0; }
+.step { display: flex; align-items: center; gap: 16px; padding: 16px 20px; background: var(--surface); border: 1px solid var(--border); transition: all var(--transition); }
+.step:first-child { border-radius: var(--radius-md) var(--radius-md) 0 0; }
+.step:last-child { border-radius: 0 0 var(--radius-md) var(--radius-md); }
+.step + .step { border-top: none; }
+.step:hover { background: var(--surface-hover); }
+.step-num { width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, var(--green-100), var(--green-200)); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: var(--green-800); flex-shrink: 0; }
+.step-info { flex: 1; }
+.step-title { font-size: 14px; font-weight: 600; color: var(--text-primary); margin-bottom: 2px; }
+.step-desc { font-size: 12.5px; color: var(--text-tertiary); }
+.step-icon { font-size: 18px; color: var(--green-400); }
+
+/* INPUT */
+.input-group { margin-top: 28px; }
+.input-label { display: block; font-size: 13px; font-weight: 600; color: var(--text-secondary); margin-bottom: 8px; }
+.input-row { display: flex; gap: 10px; }
+.text-input { flex: 1; padding: 12px 16px; border: 1.5px solid var(--border); border-radius: var(--radius-sm); font-size: 15px; color: var(--text-primary); background: var(--surface); outline: none; transition: all var(--transition); }
+.text-input:focus { border-color: var(--green-400); box-shadow: 0 0 0 3px rgba(74,222,128,.15); }
+.text-input::placeholder { color: var(--text-tertiary); }
+
+/* PROGRESS */
+.progress { margin-bottom: 28px; }
+.progress-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.progress-label { font-size: 12px; font-weight: 600; color: var(--text-tertiary); letter-spacing: .06em; text-transform: uppercase; }
+.progress-count { font-size: 12px; font-weight: 600; color: var(--green-600); }
+.progress-track { height: 4px; background: var(--border); border-radius: var(--radius-full); overflow: hidden; }
+.progress-fill { height: 100%; border-radius: var(--radius-full); background: linear-gradient(90deg, var(--green-400), var(--green-500)); transition: width .5s cubic-bezier(.4,0,.2,1); }
+
+/* QUIZ */
+.quiz-question { font-size: 16px; font-weight: 500; line-height: 1.65; color: var(--text-primary); margin-bottom: 20px; }
+.quiz-options { display: flex; flex-direction: column; gap: 8px; }
+.opt { display: flex; align-items: flex-start; gap: 12px; padding: 14px 16px; background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius-sm); cursor: pointer; text-align: left; width: 100%; transition: all var(--transition); font-family: inherit; }
+.opt:hover { border-color: var(--green-300); background: var(--green-50); }
+.opt.selected { border-color: var(--green-400); background: var(--green-50); }
+.opt.correct { border-color: var(--green-500); background: var(--correct-bg); }
+.opt.wrong { border-color: var(--red-500); background: var(--wrong-bg); }
+.opt-lbl { min-width: 28px; height: 28px; border-radius: 6px; background: var(--bg2); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: var(--text-tertiary); flex-shrink: 0; transition: all var(--transition); }
+.opt.selected .opt-lbl { background: var(--green-400); color: white; }
+.opt.correct .opt-lbl { background: var(--green-500); color: white; }
+.opt.wrong .opt-lbl { background: var(--red-500); color: white; }
+.opt-text { font-size: 14px; color: var(--text-primary); line-height: 1.55; padding-top: 3px; }
+.feedback-box { margin-top: 14px; padding: 14px 16px; border-radius: var(--radius-sm); font-size: 13.5px; line-height: 1.65; display: none; animation: fadeUp .3s ease both; }
+.feedback-box.show { display: block; }
+.feedback-box.correct { background: var(--correct-bg); border: 1px solid var(--correct-border); color: var(--correct-text); }
+.feedback-box.wrong { background: var(--wrong-bg); border: 1px solid var(--wrong-border); color: var(--wrong-text); }
+.feedback-box .fb-label { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 4px; display: block; }
+.quiz-actions { margin-top: 18px; display: flex; flex-direction: column; gap: 8px; }
+
+/* EDU CARD */
+.edu-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-sm); animation: fadeUp .35s ease both; }
+.edu-card-header { background: linear-gradient(135deg, var(--green-500), var(--green-600)); padding: 20px 24px; display: flex; align-items: center; gap: 14px; }
+.edu-card-header .icon-circle { width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,.2); display: flex; align-items: center; justify-content: center; backdrop-filter: blur(8px); }
+.edu-card-header .icon-circle i { font-size: 20px; color: white; }
+.edu-card-header .header-text { flex: 1; }
+.edu-card-header .header-title { font-size: 18px; font-weight: 700; color: white; letter-spacing: -.01em; }
+.edu-card-header .header-sub { font-size: 12px; color: rgba(255,255,255,.7); margin-top: 2px; }
+.edu-card-body { padding: 24px; }
+.edu-section { margin-bottom: 24px; }
+.edu-section:last-child { margin-bottom: 0; }
+.edu-section-label { font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--green-600); margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+.edu-section-label i { font-size: 14px; }
+.edu-section-text { font-size: 14.5px; color: var(--text-secondary); line-height: 1.75; }
+.callout { background: var(--green-50); border-left: 3px solid var(--green-400); padding: 14px 16px; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; margin: 16px 0; }
+.callout p { font-size: 13.5px; color: var(--text-secondary); line-height: 1.65; }
+.callout strong { color: var(--green-800); }
+.callout.danger { border-left-color: var(--red-500); background: var(--red-50); }
+.callout.danger p, .callout.danger strong { color: var(--red-700); }
+
+.data-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 12px; }
+.data-table th { background: var(--green-50); color: var(--green-700); font-size: 11px; font-weight: 700; letter-spacing: .04em; padding: 10px 12px; text-align: left; border-bottom: 2px solid var(--green-200); }
+.data-table td { padding: 10px 12px; border-bottom: 1px solid var(--border); font-size: 13px; color: var(--text-secondary); }
+.data-table tr:last-child td { border-bottom: none; }
+.data-table .ok { color: var(--green-600); font-weight: 600; }
+.data-table .warn { color: var(--amber-600); font-weight: 500; }
+.data-table .danger { color: var(--red-600); font-weight: 600; }
+
+.stat-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin: 16px 0; }
+.stat-card { background: var(--green-50); border: 1px solid var(--green-100); border-radius: var(--radius-md); padding: 16px 12px; text-align: center; }
+.stat-value { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 700; color: var(--green-700); }
+.stat-label { font-size: 11px; color: var(--text-tertiary); margin-top: 4px; line-height: 1.35; }
+
+.impact-item { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border); }
+.impact-item:last-child { border-bottom: none; }
+.impact-icon { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 16px; }
+.impact-icon.bad { background: var(--red-50); color: var(--red-500); }
+.impact-icon.good { background: var(--green-50); color: var(--green-500); }
+.impact-name { font-size: 14px; font-weight: 600; color: var(--text-primary); }
+.impact-desc { font-size: 12px; color: var(--text-tertiary); margin-top: 2px; }
+
+.edu-nav { display: flex; gap: 8px; margin-top: 20px; }
+.edu-dots { display: flex; gap: 6px; justify-content: center; margin-top: 14px; }
+.edu-dot { width: 28px; height: 4px; border-radius: 2px; border: none; cursor: pointer; padding: 0; transition: all var(--transition); }
+.edu-dot.active { background: var(--green-500); width: 40px; }
+.edu-dot.off { background: var(--border); }
+.edu-dot:hover { background: var(--green-300); }
+
+/* RESULT */
+.score-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-bottom: 28px; }
+.score-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 20px 14px; text-align: center; }
+.score-card.highlight { border-color: var(--green-400); background: linear-gradient(135deg, var(--green-50), var(--green-100)); }
+.score-value { font-family: 'Playfair Display', serif; font-size: 36px; font-weight: 700; color: var(--text-primary); }
+.score-card.highlight .score-value { color: var(--green-700); }
+.score-label { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--text-tertiary); margin-top: 4px; }
+.score-sub { font-size: 11.5px; color: var(--text-tertiary); margin-top: 2px; }
+
+.comparison-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 20px; margin-bottom: 24px; }
+.bar-row { margin-bottom: 14px; }
+.bar-row:last-child { margin-bottom: 0; }
+.bar-header { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 6px; }
+.bar-header span:first-child { font-weight: 500; color: var(--text-secondary); }
+.bar-header span:last-child { font-weight: 700; color: var(--green-600); }
+.bar-track { height: 10px; background: var(--border); border-radius: var(--radius-full); overflow: hidden; }
+.bar-fill { height: 100%; border-radius: var(--radius-full); transition: width .8s cubic-bezier(.4,0,.2,1); }
+
+.motivational { background: var(--green-50); border-left: 3px solid var(--green-400); padding: 16px 18px; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; margin-bottom: 28px; }
+.motivational p { font-size: 14px; color: var(--text-secondary); line-height: 1.7; }
+.motivational strong { color: var(--green-800); font-weight: 700; }
+
+.cert-preview { background: linear-gradient(135deg, var(--green-50), #F0FDF4); border: 2px solid var(--green-300); border-radius: var(--radius-lg); padding: 32px 28px; text-align: center; position: relative; overflow: hidden; margin-bottom: 24px; }
+.cert-preview::before { content: ''; position: absolute; top: -60px; right: -60px; width: 160px; height: 160px; border-radius: 50%; background: radial-gradient(circle, rgba(74,222,128,.15), transparent); }
+.cert-icon-wrap { width: 56px; height: 56px; border-radius: 50%; background: linear-gradient(135deg, var(--green-400), var(--green-600)); display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; box-shadow: 0 4px 16px rgba(22,163,74,.3); position: relative; z-index: 1; }
+.cert-icon-wrap i { font-size: 24px; color: white; }
+.cert-title { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 500; color: var(--text-primary); margin-bottom: 8px; position: relative; z-index: 1; }
+.cert-desc { font-size: 14px; color: var(--text-secondary); line-height: 1.7; margin-bottom: 24px; position: relative; z-index: 1; }
+.cert-actions { display: flex; flex-direction: column; align-items: center; gap: 10px; position: relative; z-index: 1; }
+.cert-done { font-size: 13px; color: var(--green-600); display: none; align-items: center; gap: 6px; margin-top: 4px; }
+.cert-done i { font-size: 16px; }
+.result-actions { display: flex; gap: 10px; margin-top: 16px; }
+.result-actions .btn { flex: 1; }
+.footer-note { text-align: center; margin-top: 40px; font-size: 11.5px; color: var(--text-tertiary); letter-spacing: .02em; }
+
+@media (max-width: 520px) {
+  .stat-row { grid-template-columns: repeat(3,1fr); }
+  .input-row { flex-direction: column; }
+  .input-row .btn { width: 100%; }
+}
+</style>
+</head>
+<body>
+
+<nav class="topbar" id="topbar">
+  <span class="topbar-brand"><span class="dot"></span> SayNoToDrugs</span>
+  <div class="topbar-user" id="topbar-user">
+    <span class="avatar" id="topbar-avatar"></span>
+    <span id="topbar-name"></span>
+  </div>
+</nav>
+
+<!-- LANDING -->
+<div class="page active" id="pg-landing">
+  <p class="eyebrow">Kelompok 100 Kelas Z &middot; Blok 2.4 Etika &amp; Komunikasi</p>
+  <h1 class="heading-xl">Stay Clean,<br>Say <em>No</em> to Drugs.</h1>
+  <p class="body-lg" style="margin-top:16px;max-width:500px">
+    Program edukasi interaktif tentang bahaya narkoba &amp; pencegahan penyalahgunaan NAPZA — lengkap dengan penilaian dan sertifikat personal.
+  </p>
+  <div class="steps">
+    <div class="step"><div class="step-num">1</div><div class="step-info"><div class="step-title">Pretest</div><div class="step-desc">10 soal untuk mengukur pengetahuan awalmu</div></div><i class="ti ti-pencil step-icon"></i></div>
+    <div class="step"><div class="step-num">2</div><div class="step-info"><div class="step-title">Materi Edukasi</div><div class="step-desc">5 topik seputar NAPZA dan pencegahannya</div></div><i class="ti ti-book step-icon"></i></div>
+    <div class="step"><div class="step-num">3</div><div class="step-info"><div class="step-title">Posttest</div><div class="step-desc">Evaluasi pemahaman setelah belajar materi</div></div><i class="ti ti-checkbox step-icon"></i></div>
+    <div class="step"><div class="step-num">4</div><div class="step-info"><div class="step-title">Sertifikat</div><div class="step-desc">Download sertifikat personal dengan skormu</div></div><i class="ti ti-certificate step-icon"></i></div>
+  </div>
+  <div class="divider"></div>
+  <div class="input-group">
+    <label class="input-label" for="nameInput">Masukkan nama untuk memulai</label>
+    <div class="input-row">
+      <input class="text-input" id="nameInput" type="text" placeholder="Nama lengkap..." maxlength="60" autocomplete="off"/>
+      <button class="btn btn-primary" id="startBtn" disabled>Mulai <i class="ti ti-arrow-right"></i></button>
+    </div>
+  </div>
+</div>
+
+<!-- PRETEST -->
+<div class="page" id="pg-pretest">
+  <p class="eyebrow">Langkah 1 dari 4</p>
+  <h2 class="heading-lg">Pretest</h2>
+  <p class="body-lg" style="margin-bottom:24px">Jawab 10 soal untuk mengukur pengetahuan awalmu tentang NAPZA.</p>
+  <div class="progress"><div class="progress-header"><span class="progress-label" id="pre-prog-lbl">Soal 1</span><span class="progress-count" id="pre-prog-num">1 / 10</span></div><div class="progress-track"><div class="progress-fill" id="pre-prog-fill" style="width:10%"></div></div></div>
+  <p class="quiz-question" id="pre-q-text"></p>
+  <div class="quiz-options" id="pre-options"></div>
+  <div class="feedback-box" id="pre-feedback"></div>
+  <div class="quiz-actions">
+    <button class="btn btn-primary btn-full" id="pre-confirm-btn" disabled>Konfirmasi Jawaban</button>
+    <button class="btn btn-primary btn-full" id="pre-next-btn" style="display:none">Soal Berikutnya <i class="ti ti-arrow-right"></i></button>
+  </div>
+</div>
+
+<!-- EDU -->
+<div class="page" id="pg-edu">
+  <p class="eyebrow">Langkah 2 dari 4</p>
+  <h2 class="heading-lg">Materi Edukasi</h2>
+  <p class="body-lg" style="margin-bottom:24px">Pelajari seluruh materi sebelum mengerjakan posttest.</p>
+  <div class="progress"><div class="progress-header"><span class="progress-label">Materi</span><span class="progress-count" id="edu-prog-num">1 / 5</span></div><div class="progress-track"><div class="progress-fill" id="edu-prog-fill" style="width:20%"></div></div></div>
+  <div id="edu-content"></div>
+  <div class="edu-nav" id="edu-nav"></div>
+  <div class="edu-dots" id="edu-dots"></div>
+</div>
+
+<!-- POSTTEST -->
+<div class="page" id="pg-posttest">
+  <p class="eyebrow">Langkah 3 dari 4</p>
+  <h2 class="heading-lg">Posttest</h2>
+  <p class="body-lg" style="margin-bottom:24px">Uji pemahamanmu setelah mempelajari seluruh materi.</p>
+  <div class="progress"><div class="progress-header"><span class="progress-label" id="post-prog-lbl">Soal 1</span><span class="progress-count" id="post-prog-num">1 / 10</span></div><div class="progress-track"><div class="progress-fill" id="post-prog-fill" style="width:10%"></div></div></div>
+  <p class="quiz-question" id="post-q-text"></p>
+  <div class="quiz-options" id="post-options"></div>
+  <div class="feedback-box" id="post-feedback"></div>
+  <div class="quiz-actions">
+    <button class="btn btn-primary btn-full" id="post-confirm-btn" disabled>Konfirmasi Jawaban</button>
+    <button class="btn btn-primary btn-full" id="post-next-btn" style="display:none">Soal Berikutnya <i class="ti ti-arrow-right"></i></button>
+  </div>
+</div>
+
+<!-- RESULT -->
+<div class="page" id="pg-result">
+  <p class="eyebrow">Langkah 4 dari 4</p>
+  <h2 class="heading-lg" id="res-greeting">Selamat!</h2>
+  <p class="body-lg" style="margin-bottom:28px">Kamu telah menyelesaikan seluruh program edukasi <strong>#SayNoToDrugs</strong>.</p>
+  <div class="score-grid">
+    <div class="score-card"><div class="score-value" id="res-pre-pct">&mdash;</div><div class="score-label">Pretest</div><div class="score-sub" id="res-pre-sub"></div></div>
+    <div class="score-card"><div class="score-value" id="res-post-pct">&mdash;</div><div class="score-label">Posttest</div><div class="score-sub" id="res-post-sub"></div></div>
+    <div class="score-card highlight"><div class="score-value" id="res-imp">&mdash;</div><div class="score-label">Peningkatan</div><div class="score-sub">dari pretest</div></div>
+  </div>
+  <div class="comparison-card">
+    <p class="eyebrow" style="margin-bottom:14px">Perbandingan Visual</p>
+    <div class="bar-row"><div class="bar-header"><span>Pretest</span><span id="bar-pre-pct"></span></div><div class="bar-track"><div class="bar-fill" id="bar-pre" style="background:var(--green-300);width:0"></div></div></div>
+    <div class="bar-row"><div class="bar-header"><span>Posttest</span><span id="bar-post-pct"></span></div><div class="bar-track"><div class="bar-fill" id="bar-post" style="background:linear-gradient(90deg,var(--green-400),var(--green-600));width:0"></div></div></div>
+  </div>
+  <div class="motivational" id="motif-box"></div>
+  <div class="cert-preview">
+    <div class="cert-icon-wrap"><i class="ti ti-certificate"></i></div>
+    <h3 class="cert-title">Sertifikat Penyelesaian</h3>
+    <p class="cert-desc" id="cert-desc">Download sertifikat personalmu.</p>
+    <div class="cert-actions">
+      <button class="btn btn-primary" id="downloadCertBtn" style="padding:14px 32px"><i class="ti ti-download"></i> Unduh Sertifikat (.png)</button>
+      <div class="cert-done" id="cert-done"><i class="ti ti-circle-check"></i> Sertifikat berhasil diunduh</div>
+    </div>
+  </div>
+  <div class="result-actions">
+    <button class="btn btn-ghost" id="reviewBtn"><i class="ti ti-book"></i> Ulang Materi</button>
+    <button class="btn btn-ghost" id="resetBtn"><i class="ti ti-refresh"></i> Mulai Ulang</button>
+  </div>
+  <p class="footer-note">Kelompok 100 Kelas Z &middot; Blok 2.4 Etika dan Komunikasi &middot; FK Unsoed &middot; T.A. 2025/2026<br>by <strong>@alchemis4real</strong></p>
+</div>
+
+<script>
+const PRETEST = [
+  {q:"NAPZA merupakan singkatan dari...",opts:["Narkotika, Alkohol, Psikotropika, dan Zat Adiktif","Narkotika, Amphetamin, Psikotropika, dan Zat Aktif","Narkotika, Analgesik, Psikotropika, dan Zat Alergi","Narkoba, Alkohol, Psikoaktif, dan Zat Asing"],ans:0,exp:"NAPZA adalah singkatan dari Narkotika, Alkohol, Psikotropika, dan Zat Adiktif lainnya — istilah resmi yang digunakan di Indonesia."},
+  {q:"Narkotika golongan I memiliki ciri...",opts:["Dapat digunakan untuk terapi dengan resep dokter","Berpotensi tinggi menyebabkan ketergantungan dan TIDAK untuk pengobatan","Berpotensi rendah dan dijual bebas","Hanya berbahaya jika dikonsumsi berlebihan"],ans:1,exp:"Narkotika golongan I (seperti heroin, kokain, ganja) memiliki potensi sangat tinggi menyebabkan ketergantungan dan tidak digunakan untuk pengobatan."},
+  {q:"Gejala 'sakau' (withdrawal) pada pengguna narkoba menunjukkan bahwa...",opts:["Obat sudah tidak berpengaruh","Tubuh sudah tidak memerlukan zat tersebut","Tubuh sudah mengalami ketergantungan fisik","Pengguna sedang dalam proses penyembuhan"],ans:2,exp:"Gejala sakau (gelisah, nyeri, mual, keringat berlebih) menunjukkan bahwa tubuh sudah bergantung secara fisik pada zat tersebut dan mengalami 'kekosongan' saat zat tidak masuk."},
+  {q:"Dampak narkoba terhadap otak adalah...",opts:["Meningkatkan kecerdasan secara permanen","Mengganggu sistem neurotransmitter dan merusak fungsi otak","Hanya memengaruhi memori jangka pendek","Tidak berpengaruh jika dosis rendah"],ans:1,exp:"Narkoba mengganggu sistem neurotransmitter (terutama dopamin), merusak sirkuit reward otak, dan dapat menyebabkan kerusakan otak permanen."},
+  {q:"Faktor utama yang membuat remaja rentan terhadap penyalahgunaan narkoba adalah...",opts:["Kecerdasan tinggi","Tekanan teman sebaya (peer pressure) dan lingkungan","Memiliki hobi yang banyak","Rajin berolahraga"],ans:1,exp:"Tekanan teman sebaya, lingkungan yang tidak sehat, rasa ingin tahu, dan kurangnya pengawasan orang tua adalah faktor utama remaja terjerumus narkoba."},
+  {q:"Berapa lama narkoba jenis ganja dapat terdeteksi dalam urine?",opts:["1–2 hari","Hingga 30 hari atau lebih","Hanya beberapa jam","Tidak dapat dideteksi"],ans:1,exp:"THC (zat aktif ganja) dapat terdeteksi dalam urine hingga 30 hari atau lebih pada pengguna rutin, karena THC tersimpan dalam jaringan lemak tubuh."},
+  {q:"Overdosis narkoba dapat menyebabkan...",opts:["Hanya mual dan pusing ringan","Kematian akibat gagal napas atau henti jantung","Peningkatan stamina sementara","Hanya halusinasi sementara"],ans:1,exp:"Overdosis narkoba, terutama opioid seperti heroin, dapat menyebabkan depresi napas berat, henti jantung, dan kematian jika tidak segera ditangani."},
+  {q:"UU yang mengatur tentang Narkotika di Indonesia adalah...",opts:["UU No. 22 Tahun 1997","UU No. 35 Tahun 2009","UU No. 5 Tahun 1997","UU No. 36 Tahun 2009"],ans:1,exp:"UU No. 35 Tahun 2009 tentang Narkotika adalah undang-undang yang mengatur peredaran, penggunaan, dan sanksi terkait narkotika di Indonesia."},
+  {q:"Rehabilitasi bagi pengguna narkoba bertujuan untuk...",opts:["Memberikan hukuman yang lebih berat","Memulihkan kesehatan fisik, mental, dan sosial pengguna","Mengisolasi pengguna dari masyarakat selamanya","Hanya menghentikan penggunaan tanpa terapi lanjutan"],ans:1,exp:"Rehabilitasi bertujuan memulihkan kondisi fisik, mental, dan sosial pengguna agar dapat kembali berfungsi normal di masyarakat (recovery-oriented approach)."},
+  {q:"Cara paling efektif mencegah penyalahgunaan narkoba pada remaja adalah...",opts:["Menghukum seberat-beratnya","Tidak membicarakan topik narkoba","Edukasi dini, komunikasi terbuka, dan lingkungan positif","Mengurung di rumah"],ans:2,exp:"Pencegahan paling efektif melibatkan edukasi sejak dini, komunikasi terbuka antara orang tua dan anak, serta membangun lingkungan pergaulan yang positif."}
+];
+
+const POSTTEST = [
+  {q:"Narkotika golongan II memiliki karakteristik...",opts:["Tidak berpotensi menyebabkan ketergantungan","Berpotensi tinggi dan dapat digunakan untuk pengobatan dengan resep","Dijual bebas di apotek","Hanya berbentuk tanaman"],ans:1,exp:"Narkotika golongan II (seperti morfin, petidin) berpotensi tinggi menyebabkan ketergantungan, namun masih dapat digunakan untuk pengobatan dengan resep dokter ketat."},
+  {q:"Mekanisme narkoba menyebabkan kecanduan adalah...",opts:["Meningkatkan kadar oksigen di otak","Membanjiri otak dengan dopamin sehingga otak menuntut dosis berulang","Memperbaiki struktur sel saraf","Mengurangi stres secara permanen"],ans:1,exp:"Narkoba membanjiri otak dengan dopamin (hormon kesenangan) secara berlebihan, sehingga otak beradaptasi dan menuntut dosis berulang untuk mendapatkan efek yang sama (toleransi)."},
+  {q:"Dampak penyalahgunaan narkoba pada sistem kardiovaskular meliputi...",opts:["Menurunkan tekanan darah secara sehat","Aritmia, serangan jantung, dan kerusakan pembuluh darah","Memperkuat otot jantung","Tidak ada dampak pada jantung"],ans:1,exp:"Narkoba seperti kokain dan metamfetamin dapat menyebabkan aritmia (detak jantung tidak teratur), serangan jantung mendadak, dan kerusakan pembuluh darah."},
+  {q:"Tanda-tanda seseorang mungkin menyalahgunakan narkoba antara lain...",opts:["Lebih rajin belajar dan aktif bersosialisasi","Perubahan perilaku drastis, mata merah, penurunan berat badan, dan menarik diri","Tidur lebih teratur","Selera makan meningkat"],ans:1,exp:"Perubahan perilaku drastis, mata merah/pupil tidak normal, penurunan berat badan signifikan, dan menarik diri dari keluarga/teman adalah tanda-tanda penyalahgunaan narkoba."},
+  {q:"Psikotropika golongan I seperti MDMA (Ecstasy) termasuk zat yang...",opts:["Aman digunakan di pesta","Tidak berpotensi menyebabkan ketergantungan dan tidak untuk terapi","Digunakan sebagai obat tidur","Legal di Indonesia"],ans:1,exp:"Psikotropika golongan I (MDMA, LSD) memiliki potensi sangat kuat menyebabkan ketergantungan dan TIDAK digunakan dalam pengobatan. Penggunaannya ilegal."},
+  {q:"Tahap rehabilitasi narkoba yang benar secara berurutan adalah...",opts:["Detoksifikasi → Rehabilitasi medis → Rehabilitasi sosial → Aftercare","Langsung masuk penjara tanpa rehabilitasi","Hanya detoksifikasi sudah cukup","Rehabilitasi sosial dulu, baru detoksifikasi"],ans:0,exp:"Urutan rehabilitasi: detoksifikasi (membersihkan zat dari tubuh) → rehabilitasi medis (terapi fisik & mental) → rehabilitasi sosial (reintegrasi) → aftercare (pendampingan lanjutan)."},
+  {q:"Bahaya penggunaan narkoba secara intravena (jarum suntik) selain overdosis adalah...",opts:["Hanya menyebabkan bekas luka kecil","Risiko penularan HIV/AIDS dan Hepatitis B/C","Tidak ada bahaya tambahan","Meningkatkan kekebalan tubuh"],ans:1,exp:"Penggunaan jarum suntik bersama meningkatkan risiko penularan HIV/AIDS, Hepatitis B, dan Hepatitis C secara drastis. Ini adalah jalur transmisi utama di kalangan pengguna narkoba suntik."},
+  {q:"Hotline yang dapat dihubungi untuk konsultasi terkait narkoba di Indonesia adalah...",opts:["119","184 (BNN)","112","118"],ans:1,exp:"Hotline 184 adalah layanan konsultasi Badan Narkotika Nasional (BNN) yang dapat dihubungi 24 jam untuk informasi dan bantuan terkait narkoba."},
+  {q:"Dampak jangka panjang penyalahgunaan narkoba pada kehidupan sosial meliputi...",opts:["Peningkatan produktivitas kerja","Putus sekolah, kehilangan pekerjaan, rusaknya hubungan keluarga, dan kriminalitas","Mempererat hubungan pertemanan","Tidak ada dampak sosial"],ans:1,exp:"Penyalahgunaan narkoba jangka panjang menyebabkan putus sekolah/kerja, rusaknya hubungan keluarga, isolasi sosial, dan keterlibatan dalam tindak kriminalitas."},
+  {q:"Peran masyarakat dalam pencegahan penyalahgunaan narkoba yang paling tepat adalah...",opts:["Mengucilkan pengguna dan mantan pengguna","Tidak peduli karena bukan urusan kita","Aktif melaporkan, mendukung rehabilitasi, dan tidak mendiskriminasi mantan pengguna","Menghakimi dan mempermalukan pengguna"],ans:2,exp:"Masyarakat berperan aktif dalam pelaporan, mendukung program rehabilitasi, memberikan kesempatan kedua bagi mantan pengguna, dan tidak mendiskriminasi mereka."}
+];
+
+const EDU = [
+  {
+    icon:"ti-pill",title:"Apa itu NAPZA?",sub:"Mengenal narkoba, jenis, dan golongannya",
+    html:`
+    <div class="edu-section"><div class="edu-section-label"><i class="ti ti-info-circle"></i> Definisi</div><p class="edu-section-text"><strong>NAPZA</strong> (Narkotika, Alkohol, Psikotropika, dan Zat Adiktif) adalah zat atau obat yang dapat memengaruhi kondisi kejiwaan/psikologi, mengurangi rasa nyeri, dan dapat menimbulkan <strong>ketergantungan</strong> (adiksi).</p>
+    <div class="callout"><p><strong>Tahukah kamu?</strong> Indonesia menempati posisi darurat narkoba. Menurut BNN, pada tahun 2023 terdapat sekitar 3,6 juta pengguna narkoba di Indonesia, dengan mayoritas berusia 15–35 tahun.</p></div></div>
+    <div class="edu-section"><div class="edu-section-label"><i class="ti ti-category"></i> Jenis &amp; Golongan</div>
+    <table class="data-table"><thead><tr><th>Golongan</th><th>Karakteristik</th><th>Contoh</th></tr></thead><tbody>
+    <tr><td class="danger">Golongan I</td><td>Potensi sangat tinggi, BUKAN untuk pengobatan</td><td>Heroin, Kokain, Ganja, MDMA</td></tr>
+    <tr><td class="warn">Golongan II</td><td>Potensi tinggi, BISA untuk pengobatan (resep dokter)</td><td>Morfin, Petidin, Fentanyl</td></tr>
+    <tr><td class="ok">Golongan III</td><td>Potensi ringan, untuk pengobatan</td><td>Kodein, Buprenorfin</td></tr>
+    </tbody></table></div>
+    <div class="edu-section"><div class="edu-section-label"><i class="ti ti-flask"></i> Zat Adiktif Lainnya</div>
+    <ul style="margin:0 0 0 18px;font-size:14px;color:var(--text-secondary);line-height:2">
+    <li><strong>Alkohol</strong> — depresan SSP, merusak hati, otak, dan organ lain</li>
+    <li><strong>Nikotin (rokok)</strong> — sangat adiktif, merusak paru-paru</li>
+    <li><strong>Inhalansia (lem, thinner)</strong> — merusak otak dan organ vital</li>
+    <li><strong>New Psychoactive Substances (NPS)</strong> — zat baru sintetis yang belum terklasifikasi</li>
+    </ul></div>`
+  },
+  {
+    icon:"ti-brain",title:"Dampak pada Tubuh & Otak",sub:"Bagaimana narkoba merusak kesehatan",
+    html:`
+    <div class="edu-section"><div class="edu-section-label"><i class="ti ti-brain"></i> Dampak pada Otak</div><p class="edu-section-text">Narkoba mengganggu sistem <strong>neurotransmitter</strong>, terutama dopamin (hormon kesenangan). Otak dibanjiri dopamin secara berlebihan, menyebabkan:</p>
+    <ul style="margin:8px 0 0 18px;font-size:14px;color:var(--text-secondary);line-height:2">
+    <li><strong>Toleransi</strong> — butuh dosis lebih tinggi untuk efek yang sama</li>
+    <li><strong>Ketergantungan</strong> — otak tidak bisa berfungsi normal tanpa zat</li>
+    <li><strong>Kerusakan permanen</strong> — sel-sel otak mati, gangguan memori dan kognitif</li>
+    </ul>
+    <div class="callout danger"><p><strong>Fakta penting:</strong> Otak remaja masih dalam tahap perkembangan hingga usia 25 tahun. Penggunaan narkoba pada masa ini menyebabkan kerusakan yang jauh lebih berat dan sulit dipulihkan.</p></div></div>
+    <div class="edu-section"><div class="edu-section-label"><i class="ti ti-heartbeat"></i> Dampak pada Organ Tubuh</div>
+    <div class="impact-item"><div class="impact-icon bad"><i class="ti ti-heart-broken"></i></div><div><div class="impact-name">Jantung</div><div class="impact-desc">Aritmia, serangan jantung, kerusakan pembuluh darah</div></div></div>
+    <div class="impact-item"><div class="impact-icon bad"><i class="ti ti-lungs"></i></div><div><div class="impact-name">Paru-paru</div><div class="impact-desc">Kerusakan jaringan paru, risiko infeksi, kanker paru</div></div></div>
+    <div class="impact-item"><div class="impact-icon bad"><i class="ti ti-liver"></i></div><div><div class="impact-name">Hati (Liver)</div><div class="impact-desc">Hepatitis, sirosis hati, gagal hati</div></div></div>
+    <div class="impact-item"><div class="impact-icon bad"><i class="ti ti-kidney"></i></div><div><div class="impact-name">Ginjal</div><div class="impact-desc">Gagal ginjal akut, kerusakan nefron</div></div></div>
+    </div>
+    <div class="edu-section"><div class="edu-section-label"><i class="ti ti-chart-dots-3"></i> Statistik Mengkhawatirkan</div>
+    <div class="stat-row">
+    <div class="stat-card"><div class="stat-value">3.6 jt</div><div class="stat-label">pengguna narkoba di Indonesia</div></div>
+    <div class="stat-card"><div class="stat-value">50</div><div class="stat-label">orang meninggal/hari akibat narkoba</div></div>
+    <div class="stat-card"><div class="stat-value">70%</div><div class="stat-label">pengguna berusia 15–35 tahun</div></div>
+    </div></div>`
+  },
+  {
+    icon:"ti-users-group",title:"Faktor Risiko & Penyebab",sub:"Mengapa seseorang terjerumus narkoba",
+    html:`
+    <div class="edu-section"><div class="edu-section-label"><i class="ti ti-user-question"></i> Faktor Internal</div>
+    <ul style="margin:0 0 0 18px;font-size:14px;color:var(--text-secondary);line-height:2">
+    <li><strong>Rasa ingin tahu</strong> — terutama pada remaja yang sedang mencari jati diri</li>
+    <li><strong>Stres dan tekanan mental</strong> — mencari pelarian dari masalah</li>
+    <li><strong>Gangguan kesehatan mental</strong> — depresi, kecemasan, trauma</li>
+    <li><strong>Rendahnya self-esteem</strong> — merasa tidak berharga</li>
+    <li><strong>Genetik</strong> — riwayat keluarga dengan kecanduan</li>
+    </ul></div>
+    <div class="edu-section"><div class="edu-section-label"><i class="ti ti-world"></i> Faktor Eksternal</div>
+    <ul style="margin:0 0 0 18px;font-size:14px;color:var(--text-secondary);line-height:2">
+    <li><strong>Peer pressure</strong> — tekanan dari teman sebaya untuk mencoba</li>
+    <li><strong>Lingkungan tidak sehat</strong> — tinggal di area rawan narkoba</li>
+    <li><strong>Kurangnya pengawasan orang tua</strong> — broken home, komunikasi buruk</li>
+    <li><strong>Mudahnya akses</strong> — kemudahan mendapatkan narkoba</li>
+    <li><strong>Media sosial</strong> — glorifikasi penggunaan narkoba di konten online</li>
+    </ul></div>
+    <div class="edu-section"><div class="edu-section-label"><i class="ti ti-alert-triangle"></i> Tanda-tanda Penyalahgunaan</div>
+    <div class="callout danger"><p><strong>Waspadai tanda-tanda berikut pada orang terdekat:</strong></p>
+    <ul style="margin:6px 0 0 16px;font-size:13.5px;line-height:1.9">
+    <li>Perubahan perilaku drastis dan mood swing</li>
+    <li>Mata merah, pupil membesar/mengecil tidak normal</li>
+    <li>Penurunan berat badan signifikan</li>
+    <li>Menarik diri dari keluarga dan teman</li>
+    <li>Prestasi akademik/kerja menurun tajam</li>
+    <li>Sering meminta/mencuri uang</li>
+    <li>Ditemukan alat-alat mencurigakan (jarum, kertas aluminium, pipa kaca)</li>
+    </ul></div></div>`
+  },
+  {
+    icon:"ti-shield-check",title:"Pencegahan & Cara Menolak",sub:"Strategi melindungi diri dari narkoba",
+    html:`
+    <div class="edu-section"><div class="edu-section-label"><i class="ti ti-shield"></i> Strategi Pencegahan</div>
+    <ul style="margin:0 0 0 18px;font-size:14px;color:var(--text-secondary);line-height:2">
+    <li><strong>Edukasi dini</strong> — pahami bahaya narkoba sejak muda</li>
+    <li><strong>Pilih lingkungan positif</strong> — berteman dengan orang yang mendukung</li>
+    <li><strong>Komunikasi terbuka</strong> — jangan takut cerita ke orang tua/guru</li>
+    <li><strong>Kelola stres dengan sehat</strong> — olahraga, seni, meditasi</li>
+    <li><strong>Bangun self-esteem</strong> — kenali kelebihan dan hargai diri sendiri</li>
+    <li><strong>Hindari situasi berisiko</strong> — jauhi pesta liar, tempat rawan</li>
+    </ul></div>
+    <div class="edu-section"><div class="edu-section-label"><i class="ti ti-hand-stop"></i> Cara Menolak dengan Tegas</div>
+    <div class="callout"><p><strong>Teknik menolak yang efektif:</strong></p>
+    <ul style="margin:6px 0 0 16px;font-size:13.5px;line-height:1.9">
+    <li><strong>"Tidak, terima kasih"</strong> — tegas tanpa perlu alasan panjang</li>
+    <li><strong>Broken record</strong> — ulangi penolakan dengan kalimat yang sama</li>
+    <li><strong>Alihkan topik</strong> — ajak bicara hal lain atau pergi dari situasi</li>
+    <li><strong>Alasan kesehatan</strong> — "Saya tidak bisa, saya ada alergi/penyakit"</li>
+    <li><strong>Tinggalkan situasi</strong> — pergi jika tekanan terus berlanjut</li>
+    </ul></div></div>
+    <div class="edu-section"><div class="edu-section-label"><i class="ti ti-heart-handshake"></i> Peran Kita</div>
+    <p class="edu-section-text">Setiap orang memiliki peran dalam pencegahan narkoba:</p>
+    <div class="impact-item"><div class="impact-icon good"><i class="ti ti-home"></i></div><div><div class="impact-name">Keluarga</div><div class="impact-desc">Komunikasi terbuka, pantau pergaulan anak, jadi role model</div></div></div>
+    <div class="impact-item"><div class="impact-icon good"><i class="ti ti-school"></i></div><div><div class="impact-name">Sekolah/Kampus</div><div class="impact-desc">Program anti-narkoba, konseling, kegiatan ekstrakurikuler positif</div></div></div>
+    <div class="impact-item"><div class="impact-icon good"><i class="ti ti-building-community"></i></div><div><div class="impact-name">Masyarakat</div><div class="impact-desc">Laporkan peredaran, dukung rehabilitasi, jangan diskriminasi</div></div></div>
+    </div>`
+  },
+  {
+    icon:"ti-lifebuoy",title:"Hukum & Rehabilitasi",sub:"Aspek hukum dan jalur pemulihan",
+    html:`
+    <div class="edu-section"><div class="edu-section-label"><i class="ti ti-gavel"></i> Dasar Hukum di Indonesia</div>
+    <table class="data-table"><thead><tr><th>Undang-Undang</th><th>Tentang</th><th>Sanksi Maksimal</th></tr></thead><tbody>
+    <tr><td>UU No. 35/2009</td><td>Narkotika</td><td class="danger">Mati / Seumur hidup</td></tr>
+    <tr><td>UU No. 5/1997</td><td>Psikotropika</td><td class="danger">15 tahun penjara</td></tr>
+    <tr><td>PP No. 25/2011</td><td>Wajib Lapor Pecandu</td><td class="ok">Rehabilitasi</td></tr>
+    </tbody></table>
+    <div class="callout"><p><strong>Penting:</strong> Pengedar narkoba golongan I dapat diancam hukuman mati. Bahkan pengguna pun dapat dipidana 4–12 tahun penjara. Namun, UU juga memberi kesempatan rehabilitasi bagi pengguna yang melaporkan diri.</p></div></div>
+    <div class="edu-section"><div class="edu-section-label"><i class="ti ti-heart-plus"></i> Tahapan Rehabilitasi</div>
+    <p class="edu-section-text">Rehabilitasi adalah proses <strong>pemulihan menyeluruh</strong> bagi pengguna narkoba:</p>
+    <div class="impact-item"><div class="impact-icon good"><i class="ti ti-number-1"></i></div><div><div class="impact-name">Detoksifikasi</div><div class="impact-desc">Membersihkan zat dari tubuh di bawah pengawasan medis (1–4 minggu)</div></div></div>
+    <div class="impact-item"><div class="impact-icon good"><i class="ti ti-number-2"></i></div><div><div class="impact-name">Rehabilitasi Medis</div><div class="impact-desc">Terapi fisik, psikologis, konseling intensif (3–6 bulan)</div></div></div>
+    <div class="impact-item"><div class="impact-icon good"><i class="ti ti-number-3"></i></div><div><div class="impact-name">Rehabilitasi Sosial</div><div class="impact-desc">Pelatihan keterampilan, reintegrasi ke masyarakat (3–6 bulan)</div></div></div>
+    <div class="impact-item"><div class="impact-icon good"><i class="ti ti-number-4"></i></div><div><div class="impact-name">Aftercare</div><div class="impact-desc">Pendampingan lanjutan, support group, pencegahan kambuh</div></div></div>
+    </div>
+    <div class="edu-section"><div class="edu-section-label"><i class="ti ti-phone-call"></i> Butuh Bantuan?</div>
+    <div class="callout"><p>Hubungi hotline berikut jika kamu atau orang terdekat membutuhkan bantuan:</p>
+    <ul style="margin:8px 0 0 16px;font-size:13.5px;line-height:2">
+    <li><strong>BNN Hotline:</strong> 184 (24 jam)</li>
+    <li><strong>Into The Light:</strong> 119 ext. 8</li>
+    <li><strong>Yayasan Pulih:</strong> (021) 788-42580</li>
+    </ul></div></div>`
+  }
+];
+
+/* STATE */
+let userName="",preScore=0,postScore=0;
+let preCur=0,preSelected=null,preConfirmed=false,preAnswers=[];
+let postCur=0,postSelected=null,postConfirmed=false,postAnswers=[];
+let eduCur=0;
+
+function goPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));const pg=document.getElementById(id);void pg.offsetWidth;pg.classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
+function pct(s,t){return Math.round(s/t*100);}
+
+window.addEventListener('scroll',()=>{document.getElementById('topbar').classList.toggle('scrolled',window.scrollY>8);});
+
+const nameInput=document.getElementById('nameInput');const startBtn=document.getElementById('startBtn');
+nameInput.addEventListener('input',()=>{startBtn.disabled=nameInput.value.trim().length<2;});
+nameInput.addEventListener('keydown',e=>{if(e.key==='Enter'&&nameInput.value.trim().length>=2)startProgram();});
+startBtn.addEventListener('click',startProgram);
+
+function startProgram(){userName=nameInput.value.trim();document.getElementById('topbar-user').style.display='flex';document.getElementById('topbar-avatar').textContent=userName.charAt(0).toUpperCase();document.getElementById('topbar-name').textContent=userName;preCur=0;preSelected=null;preConfirmed=false;preAnswers=[];renderPreQ();goPage('pg-pretest');}
+
+function renderPreQ(){const q=PRETEST[preCur];document.getElementById('pre-prog-lbl').textContent='Soal '+(preCur+1);document.getElementById('pre-prog-num').textContent=(preCur+1)+' / '+PRETEST.length;document.getElementById('pre-prog-fill').style.width=((preCur+1)/PRETEST.length*100)+'%';document.getElementById('pre-q-text').textContent=q.q;const fb=document.getElementById('pre-feedback');fb.style.display='none';fb.classList.remove('show','correct','wrong');document.getElementById('pre-confirm-btn').style.display='';document.getElementById('pre-confirm-btn').disabled=true;document.getElementById('pre-next-btn').style.display='none';preSelected=null;preConfirmed=false;const opts=document.getElementById('pre-options');opts.innerHTML='';['A','B','C','D'].forEach((lbl,i)=>{const btn=document.createElement('button');btn.className='opt';btn.innerHTML='<span class="opt-lbl">'+lbl+'</span><span class="opt-text">'+q.opts[i]+'</span>';btn.onclick=()=>preSelect(i);opts.appendChild(btn);});}
+function preSelect(i){if(preConfirmed)return;preSelected=i;document.querySelectorAll('#pre-options .opt').forEach((b,j)=>b.classList.toggle('selected',j===i));document.getElementById('pre-confirm-btn').disabled=false;}
+document.getElementById('pre-confirm-btn').addEventListener('click',()=>{if(preSelected===null)return;preConfirmed=true;const q=PRETEST[preCur];document.querySelectorAll('#pre-options .opt').forEach((b,j)=>{b.onclick=null;if(j===q.ans)b.classList.add('correct');else if(j===preSelected&&preSelected!==q.ans)b.classList.add('wrong');});const fb=document.getElementById('pre-feedback');const ok=preSelected===q.ans;fb.className='feedback-box show '+(ok?'correct':'wrong');fb.innerHTML='<span class="fb-label">'+(ok?'✓ Benar':'✗ Kurang tepat')+'</span>'+q.exp;fb.style.display='';document.getElementById('pre-confirm-btn').style.display='none';const nxt=document.getElementById('pre-next-btn');nxt.style.display='';nxt.innerHTML=preCur+1<PRETEST.length?'Soal Berikutnya <i class="ti ti-arrow-right"></i>':'Selesai Pretest <i class="ti ti-arrow-right"></i>';});
+document.getElementById('pre-next-btn').addEventListener('click',()=>{preAnswers.push({sel:preSelected,ok:preSelected===PRETEST[preCur].ans});if(preCur+1<PRETEST.length){preCur++;renderPreQ();}else{preScore=preAnswers.filter(a=>a.ok).length;eduCur=0;renderEdu();goPage('pg-edu');}});
+
+function renderEdu(){const e=EDU[eduCur];document.getElementById('edu-prog-num').textContent=(eduCur+1)+' / '+EDU.length;document.getElementById('edu-prog-fill').style.width=((eduCur+1)/EDU.length*100)+'%';document.getElementById('edu-content').innerHTML='<div class="edu-card"><div class="edu-card-header"><div class="icon-circle"><i class="ti '+e.icon+'"></i></div><div class="header-text"><div class="header-title">'+e.title+'</div><div class="header-sub">'+e.sub+'</div></div></div><div class="edu-card-body">'+e.html+'</div></div>';const nav=document.getElementById('edu-nav');nav.innerHTML='';if(eduCur>0){const p=document.createElement('button');p.className='btn btn-ghost';p.style.flex='1';p.innerHTML='<i class="ti ti-arrow-left"></i> Sebelumnya';p.onclick=()=>setEdu(eduCur-1);nav.appendChild(p);}const n=document.createElement('button');n.className='btn btn-primary';n.style.flex='2';if(eduCur<EDU.length-1){n.innerHTML='Materi Berikutnya <i class="ti ti-arrow-right"></i>';n.onclick=()=>setEdu(eduCur+1);}else{n.innerHTML='Mulai Posttest <i class="ti ti-arrow-right"></i>';n.onclick=()=>{postCur=0;postSelected=null;postConfirmed=false;postAnswers=[];renderPostQ();goPage('pg-posttest');};}nav.appendChild(n);const dots=document.getElementById('edu-dots');dots.innerHTML='';EDU.forEach((_,i)=>{const d=document.createElement('button');d.className='edu-dot '+(i===eduCur?'active':'off');d.onclick=()=>setEdu(i);dots.appendChild(d);});}
+function setEdu(i){eduCur=i;renderEdu();window.scrollTo({top:0,behavior:'smooth'});}
+
+function renderPostQ(){const q=POSTTEST[postCur];document.getElementById('post-prog-lbl').textContent='Soal '+(postCur+1);document.getElementById('post-prog-num').textContent=(postCur+1)+' / '+POSTTEST.length;document.getElementById('post-prog-fill').style.width=((postCur+1)/POSTTEST.length*100)+'%';document.getElementById('post-q-text').textContent=q.q;const fb=document.getElementById('post-feedback');fb.style.display='none';fb.classList.remove('show','correct','wrong');document.getElementById('post-confirm-btn').style.display='';document.getElementById('post-confirm-btn').disabled=true;document.getElementById('post-next-btn').style.display='none';postSelected=null;postConfirmed=false;const opts=document.getElementById('post-options');opts.innerHTML='';['A','B','C','D'].forEach((lbl,i)=>{const btn=document.createElement('button');btn.className='opt';btn.innerHTML='<span class="opt-lbl">'+lbl+'</span><span class="opt-text">'+q.opts[i]+'</span>';btn.onclick=()=>postSelect(i);opts.appendChild(btn);});}
+function postSelect(i){if(postConfirmed)return;postSelected=i;document.querySelectorAll('#post-options .opt').forEach((b,j)=>b.classList.toggle('selected',j===i));document.getElementById('post-confirm-btn').disabled=false;}
+document.getElementById('post-confirm-btn').addEventListener('click',()=>{if(postSelected===null)return;postConfirmed=true;const q=POSTTEST[postCur];document.querySelectorAll('#post-options .opt').forEach((b,j)=>{b.onclick=null;if(j===q.ans)b.classList.add('correct');else if(j===postSelected&&postSelected!==q.ans)b.classList.add('wrong');});const fb=document.getElementById('post-feedback');const ok=postSelected===q.ans;fb.className='feedback-box show '+(ok?'correct':'wrong');fb.innerHTML='<span class="fb-label">'+(ok?'✓ Benar':'✗ Kurang tepat')+'</span>'+q.exp;fb.style.display='';document.getElementById('post-confirm-btn').style.display='none';const nxt=document.getElementById('post-next-btn');nxt.style.display='';nxt.innerHTML=postCur+1<POSTTEST.length?'Soal Berikutnya <i class="ti ti-arrow-right"></i>':'Lihat Hasil <i class="ti ti-arrow-right"></i>';});
+document.getElementById('post-next-btn').addEventListener('click',()=>{postAnswers.push({sel:postSelected,ok:postSelected===POSTTEST[postCur].ans});if(postCur+1<POSTTEST.length){postCur++;renderPostQ();}else{postScore=postAnswers.filter(a=>a.ok).length;showResult();goPage('pg-result');}});
+
+function showResult(){const total=PRETEST.length;const p1=pct(preScore,total),p2=pct(postScore,total),imp=Math.max(0,p2-p1);document.getElementById('res-greeting').textContent='Selamat, '+userName+'!';document.getElementById('res-pre-pct').textContent=p1+'%';document.getElementById('res-pre-sub').textContent=preScore+'/'+total+' benar';document.getElementById('res-post-pct').textContent=p2+'%';document.getElementById('res-post-sub').textContent=postScore+'/'+total+' benar';document.getElementById('res-imp').textContent='+'+imp+'%';document.getElementById('bar-pre-pct').textContent=p1+'%';document.getElementById('bar-post-pct').textContent=p2+'%';setTimeout(()=>{document.getElementById('bar-pre').style.width=p1+'%';document.getElementById('bar-post').style.width=p2+'%';},200);const msg=p2>=80?'<strong>Luar biasa!</strong> Pemahaman tentang bahaya narkoba sangat baik.':p2>=60?'<strong>Bagus!</strong> Pemahaman sudah cukup baik. Terus sebarkan awareness!':'<strong>Terus belajar!</strong> Pengetahuan adalah senjata utama melawan narkoba.';document.getElementById('motif-box').innerHTML='<p>'+msg+' Jadilah agen perubahan — sebarkan informasi ini kepada orang-orang terdekatmu.</p>';document.getElementById('cert-desc').innerHTML='Download sertifikat atas nama <strong>'+userName+'</strong> yang memuat skor pretest, posttest, dan peningkatan.';document.getElementById('cert-done').style.display='none';}
+
+document.getElementById('reviewBtn').addEventListener('click',()=>{goPage('pg-edu');setEdu(0);});
+document.getElementById('resetBtn').addEventListener('click',resetAll);
+function resetAll(){userName='';preScore=0;postScore=0;preCur=0;preSelected=null;preConfirmed=false;preAnswers=[];postCur=0;postSelected=null;postConfirmed=false;postAnswers=[];eduCur=0;document.getElementById('nameInput').value='';document.getElementById('startBtn').disabled=true;document.getElementById('topbar-user').style.display='none';goPage('pg-landing');}
+
+document.getElementById('downloadCertBtn').addEventListener('click',downloadCert);
+function downloadCert(){
+  const total=PRETEST.length;const p1=pct(preScore,total),p2=pct(postScore,total),imp=Math.max(0,p2-p1);
+  const W=1200,H=850;const canvas=document.createElement('canvas');canvas.width=W;canvas.height=H;const ctx=canvas.getContext('2d');
+
+  ctx.fillStyle='#F0FDF4';ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle='#BBF7D0';ctx.lineWidth=2;ctx.strokeRect(20,20,W-40,H-40);
+  ctx.strokeStyle='#86EFAC';ctx.lineWidth=1;ctx.strokeRect(30,30,W-60,H-60);
+  const corners=[[35,35],[W-35,35],[35,H-35],[W-35,H-35]];
+  ctx.strokeStyle='#22C55E';ctx.lineWidth=2;
+  corners.forEach(([cx,cy])=>{ctx.beginPath();ctx.arc(cx,cy,8,0,Math.PI*2);ctx.stroke();});
+
+  const grad=ctx.createLinearGradient(0,0,W,0);grad.addColorStop(0,'#22C55E');grad.addColorStop(1,'#16A34A');
+  ctx.fillStyle=grad;
+  if(ctx.roundRect){ctx.beginPath();ctx.roundRect(40,40,W-80,90,0);ctx.fill();}else{ctx.fillRect(40,40,W-80,90);}
+
+  ctx.fillStyle='#FFFFFF';ctx.font='bold 14px Inter, sans-serif';ctx.textAlign='center';
+  ctx.fillText('SERTIFIKAT PENYELESAIAN',W/2,72);
+  ctx.font='12px Inter, sans-serif';ctx.fillStyle='rgba(255,255,255,.75)';
+  ctx.fillText('PROGRAM EDUKASI KESEHATAN — #SAYNOTODRUGS',W/2,100);
+
+  ctx.fillStyle='#166534';ctx.font='12px Inter, sans-serif';ctx.textAlign='center';
+  ctx.fillText('STAY CLEAN AND SAY NO TO DRUGS',W/2,162);
+
+  ctx.strokeStyle='#BBF7D0';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(200,178);ctx.lineTo(W-200,178);ctx.stroke();
+
+  ctx.fillStyle='#7A9A7A';ctx.font='14px Inter, sans-serif';ctx.fillText('Diberikan kepada',W/2,215);
+  ctx.fillStyle='#0F1A0F';ctx.font='italic bold 48px "Playfair Display", Georgia, serif';ctx.fillText(userName,W/2,275);
+
+  ctx.strokeStyle='#BBF7D0';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(250,295);ctx.lineTo(W-250,295);ctx.stroke();
+
+  ctx.fillStyle='#3D5A3D';ctx.font='14px Inter, sans-serif';ctx.fillText('telah menyelesaikan seluruh materi edukasi pada program',W/2,335);
+  ctx.fillStyle='#0F1A0F';ctx.font='bold 14px Inter, sans-serif';ctx.fillText('Bahaya Narkoba & Pencegahan NAPZA — FK Unsoed, Blok 2.4 Etika dan Komunikasi',W/2,360);
+
+  const boxes=[[280,'PRETEST',p1+'%',preScore+'/'+total+' benar'],[W/2,'POSTTEST',p2+'%',postScore+'/'+total+' benar'],[W-280,'PENINGKATAN','+'+imp+'%','dari pretest']];
+  boxes.forEach(([x,label,val,sub],idx)=>{const bw=200,bh=110,bx=x-bw/2,by=400;
+    ctx.fillStyle=idx===2?'#DCFCE7':'#F0FDF4';
+    if(ctx.roundRect){ctx.beginPath();ctx.roundRect(bx,by,bw,bh,10);ctx.fill();}else{ctx.fillRect(bx,by,bw,bh);}
+    ctx.strokeStyle=idx===2?'#4ADE80':'#BBF7D0';ctx.lineWidth=1.5;
+    if(ctx.roundRect){ctx.beginPath();ctx.roundRect(bx,by,bw,bh,10);ctx.stroke();}else{ctx.strokeRect(bx,by,bw,bh);}
+    ctx.fillStyle='#166534';ctx.font='bold 10px Inter, sans-serif';ctx.textAlign='center';ctx.fillText(label,x,by+24);
+    ctx.fillStyle=idx===2?'#15803D':'#0F1A0F';ctx.font='bold 38px "Playfair Display", Georgia, serif';ctx.fillText(val,x,by+70);
+    ctx.fillStyle='#7A9A7A';ctx.font='11px Inter, sans-serif';ctx.fillText(sub,x,by+92);
+  });
+
+  ctx.strokeStyle='#BBF7D0';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(200,550);ctx.lineTo(W-200,550);ctx.stroke();
+
+  const drawBar=(y,label,val,color)=>{ctx.fillStyle='#7A9A7A';ctx.font='11px Inter, sans-serif';ctx.textAlign='left';ctx.fillText(label,200,y-6);ctx.fillStyle='#D1E7D1';if(ctx.roundRect){ctx.beginPath();ctx.roundRect(200,y,W-400,10,5);ctx.fill();}else{ctx.fillRect(200,y,W-400,10);}const grd=ctx.createLinearGradient(200,0,200+(W-400)*(val/100),0);grd.addColorStop(0,'#4ADE80');grd.addColorStop(1,color);ctx.fillStyle=grd;if(ctx.roundRect){ctx.beginPath();ctx.roundRect(200,y,(W-400)*(val/100),10,5);ctx.fill();}else{ctx.fillRect(200,y,(W-400)*(val/100),10);}ctx.fillStyle='#166534';ctx.font='bold 11px Inter, sans-serif';ctx.textAlign='right';ctx.fillText(val+'%',W-192,y-6);};
+  ctx.fillStyle='#7A9A7A';ctx.font='10px Inter, sans-serif';ctx.textAlign='center';ctx.fillText('VISUALISASI PERBANDINGAN NILAI',W/2,580);
+  drawBar(594,'Pretest',p1,'#86EFAC');drawBar(624,'Posttest',p2,'#16A34A');
+
+  ctx.fillStyle='#166534';ctx.font='bold 12px Inter, sans-serif';ctx.textAlign='center';
+  ctx.fillText('FAKULTAS KEDOKTERAN — UNIVERSITAS JENDERAL SOEDIRMAN',W/2,680);
+  const date=new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
+  ctx.fillStyle='#7A9A7A';ctx.font='11px Inter, sans-serif';
+  ctx.fillText('Purwokerto, '+date+'  ·  Kelompok 100 Kelas Z  ·  T.A. 2025/2026  ·  by @alchemis4real',W/2,705);
+
+  ctx.save();ctx.globalAlpha=0.03;ctx.font='bold 90px "Playfair Display", Georgia, serif';ctx.fillStyle='#16A34A';ctx.textAlign='center';ctx.fillText('#SAYNO',W/2,H-60);ctx.restore();
+
+  const link=document.createElement('a');link.download='Sertifikat_SayNoToDrugs_'+userName.replace(/\s+/g,'_')+'.png';link.href=canvas.toDataURL('image/png');link.click();document.getElementById('cert-done').style.display='flex';
+}
+</script>
+</body>
+</html>
